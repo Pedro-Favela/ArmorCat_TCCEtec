@@ -1,0 +1,123 @@
+[gd_scene load_steps=14 format=3 uid="uid://ceooruumwpmw"]
+
+[ext_resource type="Script" path="res://Scripts/first cutscene.gd" id="1_emaan"]
+[ext_resource type="Texture2D" uid="uid://c8vxpbld70vgr" path="res://Assets/Imagens/Cutscenes/Cat find armor/1.png" id="2_xugnd"]
+[ext_resource type="Texture2D" uid="uid://dottbrxmswxwd" path="res://Assets/Imagens/Cutscenes/TextBackground.png" id="3_q6gwj"]
+[ext_resource type="FontFile" uid="uid://buh8b373j082e" path="res://Assets/Fonts/Armor Cat regular.ttf" id="4_u0cgk"]
+[ext_resource type="Texture2D" uid="uid://c68e2kpiprrhr" path="res://Assets/Imagens/Cutscenes/Cat find armor/2.png" id="5_t0woj"]
+[ext_resource type="Texture2D" uid="uid://mjvbacei8ive" path="res://Assets/Imagens/Cutscenes/Cat find armor/3.png" id="6_xxskp"]
+[ext_resource type="AudioStream" uid="uid://bv67fgr0gfth4" path="res://Assets/Sons/DialogueTest.ogg" id="13_a38np"]
+[ext_resource type="PackedScene" uid="uid://i6akdmcajlcn" path="res://Cenas/musica.tscn" id="14_oxb47"]
+[ext_resource type="AudioStream" uid="uid://b6w6fygna7s5v" path="res://Assets/Sons/MusicaCastelo.ogg" id="15_fi6tq"]
+
+[sub_resource type="Animation" id="Animation_c0eik"]
+resource_name = "1"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_xugnd")]
+}
+
+[sub_resource type="Animation" id="Animation_jlkmn"]
+resource_name = "2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_t0woj")]
+}
+
+[sub_resource type="Animation" id="Animation_scmxk"]
+resource_name = "3"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_xxskp")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lf7b3"]
+_data = {
+"1": SubResource("Animation_c0eik"),
+"2": SubResource("Animation_jlkmn"),
+"3": SubResource("Animation_scmxk")
+}
+
+[node name="Control" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_emaan")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_xugnd")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -202.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_q6gwj")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = -60.0
+offset_right = 208.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/normal_font = ExtResource("4_u0cgk")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[wave]Aaperte \"E\""
+fit_content = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_lf7b3")
+}
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_a38np")
+volume_db = -25.097
+bus = &"Sfx"
+
+[node name="Musica" parent="." instance=ExtResource("14_oxb47")]
+stream = ExtResource("15_fi6tq")

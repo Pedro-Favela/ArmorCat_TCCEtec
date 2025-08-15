@@ -1,0 +1,13 @@
+{
+	"name":"MICCA",
+	"dialogue":{
+		"pre ferreiro":[
+			"Eae, grandão, tá afim de umas pedras de carvão? É a única coisa que posso oferecer",
+			"Preciso de uma picareta nova e parece que o ferreiro foi pastar!",
+			"Ah, perdão pelo caminho até a montanha, caso esteja tentando subir...",
+			"Eu só vim descarregar estes carrinhos, mas sem ferramentas, não posso descer",
+			"Meus homens vão ter que ficar esperando na mina.",
+			"Se você ver o ferreiro por aí, fala pra ele que tem serviço pra fazer", 
+			"Mas cuidado, ele tá estressado desde que o rei foi destronado por aqueles caras."
+		]}
+}

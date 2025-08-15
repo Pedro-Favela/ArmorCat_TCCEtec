@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://ctc0kslv1f5q3"]
+
+[ext_resource type="Script" path="res://Scripts/camera_2d.gd" id="1_1tmxn"]
+
+[node name="Camera2D" type="Camera2D"]
+position = Vector2(1, -46)
+enabled = false
+zoom = Vector2(2.5, 2.5)
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.05
+drag_top_margin = 0.0
+drag_right_margin = 0.05
+drag_bottom_margin = 0.0
+script = ExtResource("1_1tmxn")
+
+[node name="LEFT TOP" type="Marker2D" parent="."]
+
+[node name="RIGHT BOTTOM" type="Marker2D" parent="."]

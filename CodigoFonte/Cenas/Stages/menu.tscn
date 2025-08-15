@@ -1,0 +1,1065 @@
+[gd_scene load_steps=21 format=3 uid="uid://yabarcb116ja"]
+
+[ext_resource type="Script" path="res://Scripts/Menu.gd" id="1_0f8d2"]
+[ext_resource type="Texture2D" uid="uid://c6y3p3tmf0dsb" path="res://Assets/Imagens/UI/Menu_bg.png" id="1_tfogn"]
+[ext_resource type="Texture2D" uid="uid://ih43432bshmu" path="res://Assets/Imagens/UI/Logo.png" id="2_q3a22"]
+[ext_resource type="Texture2D" uid="uid://d6hqb2jhd3er" path="res://Assets/Imagens/UI/Cat_Sleeping.png" id="3_0y7lc"]
+[ext_resource type="FontFile" uid="uid://buh8b373j082e" path="res://Assets/Fonts/Armor Cat regular.ttf" id="4_ljpnb"]
+[ext_resource type="Texture2D" uid="uid://bol2iw7vhsfck" path="res://Assets/Imagens/UI/Pointer.png" id="6_cj4nq"]
+[ext_resource type="Texture2D" uid="uid://hx3ier8q78c" path="res://Assets/Imagens/UI/Config_box.png" id="7_3sedv"]
+[ext_resource type="Texture2D" uid="uid://dm2tyt2muvvb8" path="res://Assets/Imagens/UI/Cat_WakingUp.png" id="7_uuk8n"]
+[ext_resource type="PackedScene" uid="uid://i6akdmcajlcn" path="res://Cenas/musica.tscn" id="8_60bm2"]
+[ext_resource type="AudioStream" uid="uid://dakd2emam8hqb" path="res://Assets/Sons/MusicaMenu.ogg" id="8_63s5d"]
+[ext_resource type="Script" path="res://Scripts/SoundSlider.gd" id="8_yff5i"]
+[ext_resource type="AudioStream" uid="uid://ufcd3c466n4r" path="res://Assets/Sons/Pulo.ogg" id="9_cgqnm"]
+
+[sub_resource type="Animation" id="Animation_m2s6w"]
+resource_name = "enter"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Levels/TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.435275, 1),
+"update": 0,
+"values": [Vector2(99, 678), Vector2(99, 43)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Levels/Pointer:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.435275, 1),
+"update": 0,
+"values": [Vector2(301, 776), Vector2(301, 141)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Levels/Buttons:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.435275, 1),
+"update": 0,
+"values": [Vector2(0, 635), Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.72549)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ColorRect:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_t7k45"]
+resource_name = "EnterSettings"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Settings:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.435275, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 778)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 0.72549)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_lisnn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Levels/TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(99, 678)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Levels/Pointer:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(301, 776)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Levels/Buttons:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 635)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect:color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ColorRect:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Settings:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kabo6"]
+_data = {
+"EnterLevels": SubResource("Animation_m2s6w"),
+"EnterSettings": SubResource("Animation_t7k45"),
+"RESET": SubResource("Animation_lisnn")
+}
+
+[sub_resource type="Animation" id="Animation_woygn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cat/Cat:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_0y7lc")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cat/Cat:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cat/Cat:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Cat/Cat:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-297, 316)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Main:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wlhh8"]
+resource_name = "Waking_up"
+length = 1.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cat/Cat:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_uuk8n")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cat/Cat:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [19]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cat/Cat:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-445, 246)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Cat/Cat:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Main:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_75tnh"]
+resource_name = "resting"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cat/Cat:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_0y7lc")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cat/Cat:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Cat/Cat:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Cat/Cat:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-297, 316)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Main:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3sw7p"]
+_data = {
+"RESET": SubResource("Animation_woygn"),
+"Waking_up": SubResource("Animation_wlhh8"),
+"resting": SubResource("Animation_75tnh")
+}
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0f8d2")
+metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_tfogn")
+
+[node name="Cat" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Cat" type="Sprite2D" parent="Cat"]
+position = Vector2(-297, 316)
+scale = Vector2(10.4773, 10.4773)
+texture = ExtResource("3_0y7lc")
+hframes = 5
+
+[node name="Main" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.222
+anchor_top = 0.642
+anchor_right = 0.222
+anchor_bottom = 0.642
+offset_left = -255.744
+offset_top = -416.016
+offset_right = 896.256
+offset_bottom = 231.984
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="Sprite2D" parent="Main"]
+position = Vector2(259, 323)
+scale = Vector2(8, 8)
+texture = ExtResource("2_q3a22")
+
+[node name="Pointer" type="Sprite2D" parent="Main"]
+position = Vector2(162, 388)
+scale = Vector2(4, 4)
+texture = ExtResource("6_cj4nq")
+
+[node name="Buttons" type="Control" parent="Main"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Start" type="Button" parent="Main/Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.222
+anchor_top = 0.594
+anchor_right = 0.222
+anchor_bottom = 0.594
+offset_left = 179.12
+offset_top = 333.24
+offset_right = 314.12
+offset_bottom = 389.24
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("4_ljpnb")
+theme_override_font_sizes/font_size = 48
+flat = true
+metadata/_edit_group_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Main/Buttons/Start"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -16.0
+offset_right = 60.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("4_ljpnb")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Jogar"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Options" type="Button" parent="Main/Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.225
+anchor_top = 0.699
+anchor_right = 0.225
+anchor_bottom = 0.699
+offset_left = 90.0
+offset_top = 397.04
+offset_right = 411.0
+offset_bottom = 453.04
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("4_ljpnb")
+theme_override_font_sizes/font_size = 48
+flat = true
+metadata/_edit_group_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Main/Buttons/Options"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = -22.0
+offset_right = 152.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("4_ljpnb")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Configurações"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Levels" type="Button" parent="Main/Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.226
+anchor_top = 0.806
+anchor_right = 0.226
+anchor_bottom = 0.806
+offset_left = 173.96
+offset_top = 461.76
+offset_right = 327.96
+offset_bottom = 517.76
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("4_ljpnb")
+theme_override_font_sizes/font_size = 48
+flat = true
+metadata/_edit_group_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Main/Buttons/Levels"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -16.0
+offset_right = 60.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("4_ljpnb")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Níveis"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Quit" type="Button" parent="Main/Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.219
+anchor_top = 0.948
+anchor_right = 0.219
+anchor_bottom = 0.948
+offset_left = 1013.24
+offset_top = 548.08
+offset_right = 1128.24
+offset_bottom = 604.08
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("4_ljpnb")
+theme_override_font_sizes/font_size = 48
+flat = true
+metadata/_edit_use_anchors_ = true
+metadata/_edit_group_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Main/Buttons/Quit"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -20.5
+offset_right = 48.0
+offset_bottom = 20.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("4_ljpnb")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Sair"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Levels" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Levels"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 99.0
+offset_top = 678.0
+offset_right = 206.0
+offset_bottom = 741.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(9, 9)
+texture = ExtResource("7_3sedv")
+
+[node name="Pointer" type="Sprite2D" parent="Levels"]
+position = Vector2(301, 776)
+scale = Vector2(4, 4)
+texture = ExtResource("6_cj4nq")
+
+[node name="Buttons" type="Control" parent="Levels"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = 635.0
+offset_right = 1192.0
+offset_bottom = 1330.13
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Level1" type="Button" parent="Levels/Buttons"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -275.0
+offset_top = -241.0
+offset_right = 231.0
+offset_bottom = -185.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("4_ljpnb")
+theme_override_font_sizes/font_size = 48
+flat = true
+metadata/_edit_group_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Levels/Buttons/Level1"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -16.0
+offset_right = 60.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0.247059, 1)
+theme_override_fonts/normal_font = ExtResource("4_ljpnb")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "Nível 1 - Beco"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Level2" type="Button" parent="Levels/Buttons"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -275.0
+offset_top = -164.0
+offset_right = 231.0
+offset_bottom = -108.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("4_ljpnb")
+theme_override_font_sizes/font_size = 48
+flat = true
+metadata/_edit_group_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Levels/Buttons/Level2"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -16.0
+offset_right = 60.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0.247059, 1)
+theme_override_fonts/normal_font = ExtResource("4_ljpnb")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "Nível 2 - Vila"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Level3" type="Button" parent="Levels/Buttons"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -275.0
+offset_top = -87.0
+offset_right = 231.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("4_ljpnb")
+theme_override_font_sizes/font_size = 48
+flat = true
+metadata/_edit_group_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Levels/Buttons/Level3"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -16.0
+offset_right = 60.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0.247059, 1)
+theme_override_fonts/normal_font = ExtResource("4_ljpnb")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "Nível 3 - Cais"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Back" type="Button" parent="Levels/Buttons"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = 150.0
+offset_right = 96.0
+offset_bottom = 206.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("4_ljpnb")
+theme_override_font_sizes/font_size = 48
+flat = true
+metadata/_edit_group_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Levels/Buttons/Back"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -16.0
+offset_right = 60.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0.247059, 1)
+theme_override_fonts/normal_font = ExtResource("4_ljpnb")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "Voltar"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Settings" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Settings"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 91.0
+offset_top = -740.0
+offset_right = 198.0
+offset_bottom = -677.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(9, 9)
+texture = ExtResource("7_3sedv")
+
+[node name="Pointer" type="Sprite2D" parent="Settings"]
+position = Vector2(436, -256)
+scale = Vector2(4, 4)
+texture = ExtResource("6_cj4nq")
+
+[node name="Master" type="HSlider" parent="Settings"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 317.0
+offset_top = -615.0
+offset_right = 836.0
+offset_bottom = -591.0
+grow_horizontal = 2
+max_value = 1.0
+step = 0.001
+script = ExtResource("8_yff5i")
+bus_name = "Master"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Settings/Master"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -143.5
+offset_top = -59.0
+offset_right = 144.5
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0.247059, 1)
+theme_override_fonts/normal_font = ExtResource("4_ljpnb")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Volume geral"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Settings/Master"]
+stream = ExtResource("9_cgqnm")
+
+[node name="Music" type="HSlider" parent="Settings"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 317.0
+offset_top = -497.0
+offset_right = 836.0
+offset_bottom = -473.0
+grow_horizontal = 2
+max_value = 1.0
+step = 0.001
+script = ExtResource("8_yff5i")
+bus_name = "Music"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Settings/Music"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -71.5
+offset_top = -59.0
+offset_right = 72.5
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0.247059, 1)
+theme_override_fonts/normal_font = ExtResource("4_ljpnb")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Música"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Sfx" type="HSlider" parent="Settings"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 317.0
+offset_top = -378.0
+offset_right = 836.0
+offset_bottom = -354.0
+grow_horizontal = 2
+max_value = 1.0
+step = 0.001
+script = ExtResource("8_yff5i")
+bus_name = "Sfx"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Settings/Sfx"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -179.5
+offset_top = -59.0
+offset_right = 180.5
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0.247059, 1)
+theme_override_fonts/normal_font = ExtResource("4_ljpnb")
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "Efeitos sonoros"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Settings/Sfx"]
+stream = ExtResource("9_cgqnm")
+bus = &"Sfx"
+
+[node name="Buttons" type="Control" parent="Settings"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="Settings/Buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = -0.39
+anchor_right = 0.5
+anchor_bottom = -0.39
+offset_left = -118.0
+offset_top = -28.28
+offset_right = 118.0
+offset_bottom = 27.72
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("4_ljpnb")
+theme_override_font_sizes/font_size = 48
+flat = true
+metadata/_edit_group_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Settings/Buttons/Back"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -16.0
+offset_right = 60.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0, 0, 0.247059, 1)
+theme_override_fonts/normal_font = ExtResource("4_ljpnb")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "Voltar"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Layout" type="AnimationPlayer" parent="."]
+autoplay = "RESET"
+libraries = {
+"": SubResource("AnimationLibrary_kabo6")
+}
+
+[node name="Musica" parent="." instance=ExtResource("8_60bm2")]
+stream = ExtResource("8_63s5d")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "resting"
+libraries = {
+"": SubResource("AnimationLibrary_3sw7p")
+}

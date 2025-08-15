@@ -1,0 +1,17 @@
+{
+	"name":"MEYER",
+	"dialogue":{
+		"pre ferreiro":[
+		"Oh, homem de lata!",
+		"Dá uma atenção pra quem paga seu salário!",
+		"Seguinte, eu preciso que você pare os vândalos que estão pegando os meus... os condimentos da ilha!",
+		"Eu tenho entregas para fazer e isso aqui tá ficando uma bagunça!",
+		"Eu já disse para vocês cavaleiros que deveriam ficar de olho no processador",
+		"Você acredita mesmo que aquele cara faz todo aquele trabalho sozinho?!",
+		"Ele tá deixando de entregar, os carrinhos não estão vindo cheios!!"
+		],
+		"pos ferreiro":[
+			"Então eram aqueles arruaceiros vindo mexer onde não deviam! Podem apostar que os juros sob as exportações vão aumentar e MUITO!",
+			"Agora vou precisar ficar aguentando o processador me olhando com aquela carinha de convencido dele"
+		]}
+}

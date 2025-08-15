@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxdjbd51euelm"]
+
+[ext_resource type="Script" path="res://Scripts/TrocaDeCena.gd" id="1_5722m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kl66p"]
+size = Vector2(27, 71.5)
+
+[node name="TrocaDeCena" type="Area2D"]
+collision_mask = 5
+script = ExtResource("1_5722m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_kl66p")

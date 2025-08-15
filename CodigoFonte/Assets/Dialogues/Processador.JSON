@@ -1,0 +1,18 @@
+{
+	"name":"GYRO",
+	"dialogue":{
+		"pre ferreiro":[
+			"Perdão, cara, tô meio ocupado",
+			"O armazenador tá enchendo o saco sobre a qualidade do meu trampo", 
+			"Tentando colocar a culpa dos roubos em mim, cê acredita?!",
+			"Quero dizer, todos que enxergam sabem que são os bucaneiros do cais que estão roubando tudo!",
+			"Mas ele insiste em dizer que sou eu quem tá deixando de entregar!",
+			"Se você, cavaleiro, quiser ajudar, vá em direção contrária que veio e verá o cais, onde aqueles arruaceiros ficam"
+		],
+		"pos ferreiro":[
+			"Ei, cara, chega junto, é sério que aquele velhinho do armazenamento duvidou do meu trabalho braçal? Hahahahaha",
+			"A inveja é algo deplorável, você não acha?", 
+			"Pelo menos agora posso esfregar na cara dele que meu trabalho é mais que o suficiente para agradar até os deuses!",
+			"Deixa a mineradora voltar pra eu contar a ela, hahaha"
+		]}
+}

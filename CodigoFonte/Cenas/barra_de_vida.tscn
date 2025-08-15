@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://dpycguacd6spu"]
+
+[ext_resource type="Script" path="res://Scripts/Personagens/Player/barra_de_vida.gd" id="1_4tysm"]
+[ext_resource type="Texture2D" uid="uid://cprdj412is4pj" path="res://Assets/Imagens/UI/LifeBar2.png" id="2_tm7nq"]
+[ext_resource type="Texture2D" uid="uid://df1n3dyqnv2l3" path="res://Assets/Imagens/UI/ProgressLB.png" id="3_mdshh"]
+[ext_resource type="Texture2D" uid="uid://cr2d456m6jpdw" path="res://Assets/Imagens/UI/lives/7.png" id="4_is3l4"]
+
+[node name="BarraDeVida" type="CanvasLayer"]
+layer = 0
+script = ExtResource("1_4tysm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(182, 78)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_tm7nq")
+metadata/_edit_group_ = true
+
+[node name="Under" type="TextureProgressBar" parent="Sprite2D"]
+offset_left = -47.0
+offset_top = -5.0
+offset_right = 47.0
+nine_patch_stretch = true
+texture_progress = ExtResource("3_mdshh")
+
+[node name="Progress" type="TextureProgressBar" parent="Sprite2D"]
+offset_left = -47.0
+offset_top = -5.0
+offset_right = 47.0
+value = 100.0
+nine_patch_stretch = true
+texture_progress = ExtResource("3_mdshh")
+tint_progress = Color(1, 0, 0, 1)
+
+[node name="Lives" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(70, 73)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("4_is3l4")

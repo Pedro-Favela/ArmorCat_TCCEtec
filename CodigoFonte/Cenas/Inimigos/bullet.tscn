@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://b56qn28rpednm"]
+
+[ext_resource type="Script" path="res://Scripts/Personagens/Inimigos/bullet.gd" id="1_kj73l"]
+[ext_resource type="Texture2D" uid="uid://dnj72yu0sd8t6" path="res://Assets/Imagens/Personagens/Bucaneiro1/Bullet.png" id="2_0y2uj"]
+[ext_resource type="AudioStream" uid="uid://dllg0mfhwqpdp" path="res://Assets/Sons/Ataque.ogg" id="3_s1xy3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1tm42"]
+radius = 3.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4cgra"]
+radius = 0.0
+
+[node name="Bullet" type="CharacterBody2D" groups=["projectile"]]
+z_index = 7
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_kj73l")
+
+[node name="Area2D" type="Area2D" parent="." groups=["projectile"]]
+collision_layer = 4
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_1tm42")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_4cgra")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 7
+texture = ExtResource("2_0y2uj")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(-1.19209e-07, -2.38419e-07)
+scale = Vector2(0.4, 0.4)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_s1xy3")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

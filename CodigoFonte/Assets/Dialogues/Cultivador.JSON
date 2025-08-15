@@ -1,0 +1,21 @@
+{
+	"name":"LON",
+	"dialogue":{
+		"pre ferreiro":[
+		"Olá, meu anjo, um patrulheiro a luz do dia? O rei já foi derrotado a meses, hahaha.",
+		"Perdão, este evento me animou muito, agora que minhas plantas podem nascer livremente neste solo requintado.",
+		"Me pergunto o que aquele tirano fazia para destruir até isto...",
+		"Não se importe comigo, eu costumo ignorar vocês de armadura patrulhando por aí.",
+		"Principalmente depois dos desapare- cimentos recentes.",
+		"Você não fala muito, né?"
+		],
+		"pos ferreiro":[
+			"Uau, eu vi daqui o que você fez lá no cais", 
+			"Estes caras andavam muito por aqui e eu ficava com medo deles fazerem algo de ruim com o pessoal da vila, obrigado, eu acho!",
+			"Eu aposto que são eles que estão fazendo as pessoas sumirem, o meu pessoal anda desaparecendo e me deixando com medo", 
+			"Eu não sei o que prefiro que seja, pessoas desaparecendo ou teorias de plantas mágicas fazendo isto.",
+			"Você não deve saber, né? Hahaha", 
+			"Bem, aqui no cultivo o pessoal gosta de dizer que um espírito da plantação está se vingando de nós ou algo assim, haha", 
+			"Que besteira, eu adoro minhas plantinhas, elas não ficariam irritadas comigo... não iriam..."
+		]}
+}

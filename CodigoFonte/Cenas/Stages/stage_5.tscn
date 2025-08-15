@@ -1,0 +1,196 @@
+[gd_scene load_steps=14 format=3 uid="uid://b3mnvqumircmo"]
+
+[ext_resource type="Script" path="res://Scripts/credits.gd" id="1_gw8jv"]
+[ext_resource type="PackedScene" uid="uid://dsn67ta3npf8j" path="res://Cenas/Parallax.tscn" id="1_xkumv"]
+[ext_resource type="Texture2D" uid="uid://c0s17kcaubiri" path="res://Assets/Imagens/Cenário/Planos de fundo/ceu sol se pondo.png" id="2_oqcsy"]
+[ext_resource type="Texture2D" uid="uid://cpbjt308pbvhh" path="res://Assets/Imagens/Cenário/Planos de fundo/Nuvens.png" id="3_7l3ll"]
+[ext_resource type="Texture2D" uid="uid://6u1jk4v5udgu" path="res://Assets/Imagens/credits_cat.png" id="4_6a77f"]
+[ext_resource type="FontFile" uid="uid://buh8b373j082e" path="res://Assets/Fonts/Armor Cat regular.ttf" id="5_ckann"]
+[ext_resource type="Texture2D" uid="uid://csobrwe3vde1j" path="res://Assets/Imagens/Cenário/Planos de fundo/aramadura.png" id="6_l45u5"]
+[ext_resource type="PackedScene" uid="uid://i6akdmcajlcn" path="res://Cenas/musica.tscn" id="8_55pig"]
+[ext_resource type="AudioStream" uid="uid://csmbe7iuqi70q" path="res://Assets/Sons/MusicaCais.ogg" id="9_gae4c"]
+
+[sub_resource type="Animation" id="Animation_633hw"]
+resource_name = "RESET"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jwhn7"]
+_data = {
+"RESET": SubResource("Animation_633hw")
+}
+
+[sub_resource type="Animation" id="Animation_8h80c"]
+resource_name = "RESET"
+length = 36.0
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("creds:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(4, 34),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(26, 107), Vector2(26, -650)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(36),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"voltarparaomenu"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("creds:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jusfg"]
+_data = {
+"RESET": SubResource("Animation_8h80c")
+}
+
+[node name="stage_5" type="Node" groups=["Stages"]]
+script = ExtResource("1_gw8jv")
+
+[node name="ParallaxBackground2" parent="." instance=ExtResource("1_xkumv")]
+
+[node name="Céu" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2(0, 0)
+motion_mirroring = Vector2(400, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground2/Céu"]
+position = Vector2(0, -29.2308)
+texture = ExtResource("2_oqcsy")
+centered = false
+
+[node name="Nuvens" type="ParallaxLayer" parent="ParallaxBackground2"]
+motion_scale = Vector2(0, 0)
+motion_mirroring = Vector2(460, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground2/Nuvens"]
+modulate = Color(1, 0.462745, 0.129412, 1)
+position = Vector2(0, 84.6154)
+texture = ExtResource("3_7l3ll")
+centered = false
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(1, 1)
+anchor_mode = 0
+zoom = Vector2(2.5, 2.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(457, 182)
+texture = ExtResource("4_6a77f")
+centered = false
+offset = Vector2(-199, -42)
+hframes = 9
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(-6, -37)
+texture = ExtResource("6_l45u5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
+root_node = NodePath("../..")
+autoplay = "RESET"
+libraries = {
+"": SubResource("AnimationLibrary_jwhn7")
+}
+
+[node name="creds" type="RichTextLabel" parent="."]
+modulate = Color(1, 1, 1, 0)
+offset_left = 26.0
+offset_top = 107.0
+offset_right = 448.0
+offset_bottom = 908.0
+theme_override_fonts/normal_font = ExtResource("5_ckann")
+bbcode_enabled = true
+text = "[center]PURPLE SCARF - ARMORCAT
+
+
+
+
+
+
+
+
+
+
+
+
+Produtora-------------Jessica de Freitas
+
+
+Programador/Testador----Pedro Favela
+
+
+Redator------------------------Igor Concolino
+
+
+Artista/Designer---------------Isaac Amós
+
+
+Sound designer-----------Maurício Silva
+
+
+
+
+
+
+
+
+
+
+Obrigado por jogar <3"
+scroll_active = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="creds"]
+root_node = NodePath("../..")
+autoplay = "RESET"
+libraries = {
+"": SubResource("AnimationLibrary_jusfg")
+}
+
+[node name="skip" type="RichTextLabel" parent="."]
+modulate = Color(1, 1, 1, 0)
+offset_left = 336.0
+offset_top = 245.0
+offset_right = 466.0
+offset_bottom = 261.0
+theme_override_fonts/normal_font = ExtResource("5_ckann")
+theme_override_font_sizes/normal_font_size = 8
+bbcode_enabled = true
+text = "[wave]Aperte \"E\" para pular"
+
+[node name="Musica" parent="." instance=ExtResource("8_55pig")]
+stream = ExtResource("9_gae4c")
